@@ -6,9 +6,7 @@
 
 #include <Arduino.h>
 #include <ESP32Servo.h>
-#include <BLEDevice.h>
-#include <BLEServer.h>
-#include <BLEUtils.h>
+#include <NimBLEDevice.h>
 
 // ---------------------------------------------------------------------
 // Die "Abmachung" mit der Handy-App. Die App muss GENAU diese zwei
@@ -52,23 +50,23 @@ void torwartBewegen(int winkel) {
 
 // --------------------------- Bluetooth -------------------------------
 
-class VerbindungsWaechter : public BLEServerCallbacks {
-  void onConnect(BLEServer* server) override {
+class VerbindungsWaechter : public NimBLEServerCallbacks {
+  void onConnect(NimBLEServer* server, NimBLEConnInfo& info) override {
     verbunden = true;
     Serial.println("Handy verbunden");
   }
-  void onDisconnect(BLEServer* server) override {
+  void onDisconnect(NimBLEServer* server, NimBLEConnInfo& info, int grund) override {
     verbunden = false;
     Serial.println("Handy getrennt – warte auf neue Verbindung");
-    BLEDevice::startAdvertising();   // wieder sichtbar werden
+    NimBLEDevice::startAdvertising();   // wieder sichtbar werden
   }
 };
 
-class WinkelEmpfaenger : public BLECharacteristicCallbacks {
-  void onWrite(BLECharacteristic* kanal) override {
-    if (kanal->getLength() >= 1) {
-      uint8_t wert = kanal->getData()[0];
-      letzterWinkel = constrain((int)wert, 0, 180);
+class WinkelEmpfaenger : public NimBLECharacteristicCallbacks {
+  void onWrite(NimBLECharacteristic* kanal, NimBLEConnInfo& info) override {
+    NimBLEAttValue wert = kanal->getValue();
+    if (wert.length() >= 1) {
+      letzterWinkel = constrain((int)wert.data()[0], 0, 180);
       neuDa = true;
     }
   }
@@ -76,21 +74,22 @@ class WinkelEmpfaenger : public BLECharacteristicCallbacks {
 
 void bluetoothStarten(const char* name) {
   serialStarten();
-  BLEDevice::init(name);
-  BLEServer* server = BLEDevice::createServer();
+  NimBLEDevice::init(name);
+  NimBLEServer* server = NimBLEDevice::createServer();
   server->setCallbacks(new VerbindungsWaechter());
 
-  BLEService* dienst = server->createService(SERVICE_UUID);
-  BLECharacteristic* kanal = dienst->createCharacteristic(
+  NimBLEService* dienst = server->createService(SERVICE_UUID);
+  NimBLECharacteristic* kanal = dienst->createCharacteristic(
       WINKEL_UUID,
-      BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR);
+      NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR);
   kanal->setCallbacks(new WinkelEmpfaenger());
   dienst->start();
 
-  BLEAdvertising* werbung = BLEDevice::getAdvertising();
+  NimBLEAdvertising* werbung = NimBLEDevice::getAdvertising();
+  werbung->setName(name);
   werbung->addServiceUUID(SERVICE_UUID);
-  werbung->setScanResponse(true);
-  BLEDevice::startAdvertising();
+  werbung->enableScanResponse(true);
+  werbung->start();
   Serial.printf("Bluetooth gestartet als \"%s\"\n", name);
 }
 
