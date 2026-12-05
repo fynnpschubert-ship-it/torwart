@@ -8,7 +8,8 @@ Ein Handy steuert per Bluetooth einen **ESP32-C3**, der ESP stellt einen **Servo
 Handy-App  ──Bluetooth: Winkel──▶  ESP32-C3  ──Puls an Pin 4──▶  Servo  ──▶  Torwart
 ```
 
-**Die App:** `https://<github-name>.github.io/torwart/app/` (nur Chrome auf Android)
+**Die App:** [fynnpschubert-ship-it.github.io/torwart/app](https://fynnpschubert-ship-it.github.io/torwart/app/) (nur Chrome auf Android)  
+**Präsentation:** [docs/Torwart-Roboter.pdf](docs/Torwart-Roboter.pdf)
 
 ---
 
