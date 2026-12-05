@@ -27,7 +27,8 @@ if (istVerbunden()) {
       // 6. Wenn ein neuer Winkel vom Handy da ist:
   //    bewege den Torwart auf den empfangenen Winkel.
     if (neuerWinkelDa()) {
-      torwartBewegen(empfangenerWinkel());
+      torwartBewegen(empfangenerWinkel()*-1+175);
+    
     }
   } else {
     lampeAus();
