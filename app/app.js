@@ -6,20 +6,26 @@
 //  Jede Lücke = eine oder wenige Zeilen.
 // =====================================================================
 
+// 1.
+wennAngetippt("verbinden", verbinden);
 
-// 1. Wenn der Knopf "verbinden" angetippt wird: mit dem ESP verbinden.
+// 2.
+wennBewegt("regler", function (winkel) {
+  zeigeWinkel(winkel);
+  winkelSenden(winkel);
+});
 
+// 3.
+wennAngetippt("mitte", function () {
+  setzeRegler("regler", 90);
+  zeigeWinkel(90);
+  winkelSenden(90);
+});
 
-// 2. Wenn der Schieberegler "regler" bewegt wird:
-//    den Winkel anzeigen UND an den ESP senden.
-
-
-// 3. Wenn der Knopf "mitte" angetippt wird:
-//    Regler auf 90 stellen, 90 anzeigen und 90 senden.
-
-
-// 4. Wenn sich der Verbindungs-Status ändert:
-//    anzeigen, ob der ESP verbunden ist.
+// 4.
+wennStatusSichAendert(function () {
+  zeigeStatus(istVerbunden());
+});
 
 
 
