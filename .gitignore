@@ -1,0 +1,9 @@
+# PlatformIO-Bauordner (wird automatisch erzeugt, gehört nicht ins Repo)
+esp/.pio/
+esp/.vscode/.browse.c_cpp.db*
+esp/.vscode/c_cpp_properties.json
+esp/.vscode/launch.json
+
+# Betriebssystem-Müll
+.DS_Store
+Thumbs.db

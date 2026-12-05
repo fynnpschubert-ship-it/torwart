@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2a44">
+<title>Torwart GO</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #faf8f4; color: #1c1b19;
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; gap: 24px;
+    padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+    max-width: 480px; margin: 0 auto;
+    -webkit-user-select: none; user-select: none;
+  }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h1 { margin: 0; font-size: 34px; letter-spacing: -0.02em; color: #1f2a44; }
+  #status { font-size: 14px; color: #6b6760; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  #status::before { content: ""; width: 10px; height: 10px; border-radius: 5px; background: #b9b4aa; }
+  #status.an { color: #1f7a45; }
+  #status.an::before { background: #2f9e57; }
+  button {
+    font: inherit; font-weight: 700; font-size: 18px; border: 0; border-radius: 16px;
+    min-height: 56px; padding: 0 20px; cursor: pointer; touch-action: manipulation;
+  }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+  #verbinden { background: #1f2a44; color: #fff; }
+  #mitte { background: #e9e4da; color: #1f2a44; }
+  #winkel {
+    text-align: center; font-size: clamp(96px, 32vw, 160px); font-weight: 800;
+    line-height: 1; color: #c2410c; font-variant-numeric: tabular-nums; margin: 12px 0 0;
+  }
+  .regler { display: flex; flex-direction: column; gap: 8px; }
+  .ecken { display: flex; justify-content: space-between; color: #6b6760; font-size: 15px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 64px; background: transparent; touch-action: none; }
+  input[type=range]::-webkit-slider-runnable-track { height: 16px; border-radius: 8px; background: linear-gradient(90deg, #f59e0b, #c2410c); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 52px; height: 52px; margin-top: -18px; border-radius: 26px; background: #1f2a44; border: 4px solid #faf8f4; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  input[type=range]::-moz-range-track { height: 16px; border-radius: 8px; background: linear-gradient(90deg, #f59e0b, #c2410c); }
+  input[type=range]::-moz-range-thumb { width: 44px; height: 44px; border-radius: 22px; background: #1f2a44; border: 4px solid #faf8f4; }
+  #meldung { min-height: 1.5em; color: #9a3412; font-size: 15px; text-align: center; }
+  .spacer { flex: 1; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Torwart</h1>
+    <span id="status">nicht verbunden</span>
+  </header>
+
+  <button id="verbinden" type="button">Verbinden</button>
+
+  <p id="winkel" aria-live="polite">90°</p>
+
+  <div class="regler">
+    <label for="regler" class="ecken"><span>links</span><span>rechts</span></label>
+    <input id="regler" type="range" min="0" max="180" step="1" value="90">
+  </div>
+
+  <button id="mitte" type="button">Mitte</button>
+
+  <div class="spacer"></div>
+  <p id="meldung"></p>
+
+  <!-- Erst die Werkzeugkiste laden, dann dein Programm -->
+  <script src="werkzeugkiste.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
