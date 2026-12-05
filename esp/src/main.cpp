@@ -9,9 +9,9 @@
 // setup() läuft EINMAL, wenn der ESP startet.
 void setup() {
   // 1. Schalte den Servo an Pin 4 ein.
-
+     servoStarten(4);
   // 2. Stell den Torwart in die Mitte.
-
+  torwartBewegen(90);
   // 3. Mach den ESP für das Handy sichtbar, Name: "Torwart"
 
   // 4. Schreib eine Nachricht an den Computer, dass alles bereit ist.
